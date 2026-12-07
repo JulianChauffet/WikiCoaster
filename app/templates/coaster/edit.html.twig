@@ -9,5 +9,7 @@
 
     <a href="{{ path('app_coaster_index') }}">back to list</a>
 
-    {{ include('coaster/_delete_form.html.twig') }}
+    {% if is_granted('ROLE_USER') %}
+        {{ include('coaster/_delete_form.html.twig') }}
+    {% endif %}
 {% endblock %}

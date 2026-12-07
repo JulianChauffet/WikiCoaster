@@ -39,6 +39,12 @@ class Coaster
     #[ORM\ManyToMany(targetEntity: Category::class, inversedBy: 'coasters')]
     private Collection $categories;
 
+    #[ORM\ManyToOne(inversedBy: 'coasters')]
+    private ?User $author = null;
+
+    #[ORM\Column(nullable: true)]
+    private ?bool $published = null;
+
     public function __construct()
     {
         $this->categories = new ArrayCollection();
@@ -141,6 +147,30 @@ class Coaster
     public function removeCategory(Category $category): static
     {
         $this->categories->removeElement($category);
+
+        return $this;
+    }
+
+    public function getAuthor(): ?User
+    {
+        return $this->author;
+    }
+
+    public function setAuthor(?User $author): static
+    {
+        $this->author = $author;
+
+        return $this;
+    }
+
+    public function isPublished(): ?bool
+    {
+        return $this->published;
+    }
+
+    public function setPublished(?bool $published): static
+    {
+        $this->published = $published;
 
         return $this;
     }

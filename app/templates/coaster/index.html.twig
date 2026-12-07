@@ -38,7 +38,9 @@
                 </td>
                 <td>
                     <a href="{{ path('app_coaster_show', {'id': coaster.id}) }}">show</a>
-                    <a href="{{ path('app_coaster_edit', {'id': coaster.id}) }}">edit</a>
+                    {% if is_granted('ROLE_USER') %}
+                        <a href="{{ path('app_coaster_edit', {'id': coaster.id}) }}">edit</a>
+                    {% endif %}
                 </td>
             </tr>
         {% else %}

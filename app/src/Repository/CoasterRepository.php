@@ -6,14 +6,17 @@ use App\Entity\Coaster;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\Persistence\ManagerRegistry;
 use Doctrine\ORM\Tools\Pagination\Paginator;
+use Symfony\Bundle\SecurityBundle\Security;
 
 /**
  * @extends ServiceEntityRepository<Coaster>
  */
 class CoasterRepository extends ServiceEntityRepository
 {
-    public function __construct(ManagerRegistry $registry)
-    {
+        public function __construct(
+        ManagerRegistry $registry,
+        private readonly Security $security
+    ) {
         parent::__construct($registry, Coaster::class);
     }
 
@@ -34,6 +37,11 @@ class CoasterRepository extends ServiceEntityRepository
         if ($categoryId) {
             $qb->andWhere('cat.id = :categoryId')
             ->setParameter('categoryId', $categoryId);
+        }
+        
+        if (!$this->security->isGranted('ROLE_ADMIN')) {
+            $qb->andWhere('c.published = true OR (c.author = :author AND c.author IS NOT NULL)')
+            ->setParameter('author', $this->security->getUser());
         }
 
         $query = $qb->getQuery()
